@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>Sakshi Tokekar | Feedback App</title>
+        <link rel="stylesheet" href="mystyle.css" />
+    </head>
+    <body>
+        <div class="nav">
+            <a href="index.html"> Home </a>
+            <a href="create.html"> Create </a>
+        </div>
+        <h1>Past Feedbacks</h1>
+
+        <table border="5">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+            <tbody id="info">
+            </tbody>
+        </table>
+
+        <script>
+            let info = document.getElementById("info");
+            let url = "http://localhost:8080/getall";
+
+            fetch(url)
+            .then(res => {
+                return res.json();
+            })
+            .then(data => {
+                let output = "";
+                for(let i=0; i < data.length; i++)
+                {
+                    output += "<tr>";
+                    output += "<td>" + data[i].name + "</td>";
+                    output += "<td>" + data[i].feedback + "</td>";
+                    output += "</tr>";
+                }
+                info.innerHTML = output;
+            })
+            .catch(err => {
+                console.log("issue " + err);
+            });
+        </script>
+    </body>
+</html>

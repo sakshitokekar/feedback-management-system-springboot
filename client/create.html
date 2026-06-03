@@ -1,0 +1,72 @@
+<html>
+    <head>
+        <title>Sakshi Tokekar | Feedback App</title>
+        <link rel="stylesheet" href="mystyle.css" />
+    </head>
+    <body>
+        <div class="nav">
+            <a href="index.html"> Home </a>
+            <a href="create.html"> Create </a>
+        </div>
+        <h1>Feedback Please</h1>
+        <form onsubmit="save(event)">
+            <input type="text" id="name" placeholder="Enter Name" />
+            <br/><br/>
+            <textarea id="feedback" placeholder="Enter Feedback" rows=3 cols=30></textarea>
+            <br/><br/>
+            <input type="submit" id="btn"/>
+        </form>
+        <h2 id="msg"></h2>
+
+        <script>
+            function save(event)
+            {
+                event.preventDefault();
+                let name = document.getElementById("name");
+                let feedback = document.getElementById("feedback");
+                let btn = document.getElementById("btn");
+                let msg = document.getElementById("msg");
+
+                if (name.value === "")
+                {
+                    alert("name is empty");
+                    msg.textContent = "";
+                    name.focus();
+                    return;
+                }
+
+                if (feedback.value === "")
+                {
+                    alert("feedback is empty");
+                    msg.textContent = "";
+                    feedback.focus();
+                    return;
+                }
+
+                btn.disabled=true;
+                let url = "http://localhost:8080/save";
+                let options = {
+                    method : "POST",
+                    headers : {"Content-Type" : "application/json"},
+                    body : JSON.stringify({name:name.value, feedback:feedback.value})
+                };
+
+                fetch(url, options)
+                .then(res => {
+                    return res.text();
+                })
+                .then(data => {
+                    msg.textContent = data;
+                    btn.disabled=false;
+                    name.value = "";
+                    feedback.value = "";
+                    name.focus();
+                })
+                .catch(err => {
+                    msg.textContent = err;
+                    btn.disabled=false;
+                });
+            }
+        </script>
+    </body>
+</html>
